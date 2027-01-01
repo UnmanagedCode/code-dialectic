@@ -22,7 +22,7 @@ Given a topic, question, or design problem, the plugin's conductor-facing skill:
 A named model-binding (no persona) resolvable as `code-dialectic/dialectician` anywhere roles are used (e.g. `spawn_instance`'s `model` arg). It's bound to the `powerful` capability tier by default. Stance (Thesis/Antithesis) comes entirely from the conductor's prompts each round, not from the role itself.
 
 - **Enable**: Settings → Plugins.
-- **Model binding**: the `dialectician` role is **visible** in Settings → Models → Roles with a "via code-dialectic" badge, but it is **read-only** there — not user-rebindable or deletable. To change its model binding, edit `roles[].binding` in `conductor.plugin.json` and re-enable the plugin.
+- **Model binding**: the `dialectician` role is **visible** in Settings → Models → Roles with a "via code-dialectic" badge. Its tier (or Custom model) can be changed there. It cannot be deleted there; it disappears when the plugin is disabled.
 
 ## Technical description
 
@@ -46,7 +46,7 @@ Because `claudePlugin` is set, every enabled + `ok` instance of this plugin gets
 
 ### Orchestration mechanics
 
-The skill never authors arguments itself — it drives two `dialectician` workers via **dispatch-and-wake**: `send_prompt({ sessionId, subscribe: true })` followed by ending the conductor's turn, resubscribing on each wake for as many rounds as the dialectic runs (default 3, adjustable). Each round relays the opponent's latest turn verbatim into the other worker's next prompt, alongside a restated rules block, so nothing drifts across turns.
+The skill never authors arguments itself — it drives two `dialectician` workers via **dispatch-and-wake**: `send_prompt({ sessionId, stage: "freeform", text })` followed by ending the conductor's turn; cc wakes the conductor when the worker's turn ends, and each wake sends the next round's prompt, for as many rounds as the dialectic runs (default 3, adjustable). Each round relays the opponent's latest turn verbatim into the other worker's next prompt, alongside a restated rules block, so nothing drifts across turns.
 
 ### Known limitations
 

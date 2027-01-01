@@ -15,7 +15,7 @@ Pick a project to spawn into:
 
 ## 2. Spawn two dialecticians
 Spawn **two** workers:
-- `spawn_instance({ project: <chosen>, worktree: <if-any>, mode: "bypassPermissions", model: "code-dialectic/dialectician" })`
+- `spawn_instance({ project: <chosen>, worktree: <if-any>, mode: "bypassPermissions", model: "code-dialectic/dialectician", playbook: "freeform", stage: "freeform" })`
 - Capture both `sessionId`s. Label them **Thesis** (A) and **Antithesis** (B).
 
 ## 3. Dialectic rules (send to BOTH in their first prompt)
@@ -35,7 +35,7 @@ Then assign stance:
 - **Thesis** (R1): "You are the Thesis advocate. Make the strongest possible case *for* the proposition."
 - **Antithesis** (R1): "You are the Antithesis advocate. Attack the thesis — flaws, counterexamples, hidden assumptions — and make the strongest case *against* the proposition."
 
-Drive each round via dispatch-and-wake (subscribe + end your turn, never `wait:true`), resubscribing while rounds remain.
+Drive each round via dispatch-and-wake: `send_prompt({ sessionId, stage: "freeform", text })`, then end your turn; cc wakes you when the worker's turn ends. Repeat while rounds remain.
 
 ## 4. Round cadence (relay)
 Default **3 rounds** (offer the user more/fewer). Each round is a pair of turns. Relay outputs between the workers: paste the opponent's latest turn verbatim into the other's next prompt, prefixed `Opponent's last turn:`, and re-state the rules block (rules drift if omitted).
