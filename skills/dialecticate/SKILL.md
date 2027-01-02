@@ -15,7 +15,7 @@ Pick a project to spawn into:
 
 ## 2. Spawn two dialecticians
 Spawn **two** workers:
-- `spawn_instance({ project: <chosen>, worktree: <if-any>, mode: "bypassPermissions", model: "code-dialectic/dialectician", playbook: "freeform", stage: "freeform" })`
+- `spawn_instance({ project: <chosen>, worktree: <if-any>, mode: "act", model: "code-dialectic/dialectician", playbook: "freeform", stage: "freeform" })`
 - Capture both `sessionId`s. Label them **Thesis** (A) and **Antithesis** (B).
 
 ## 3. Dialectic rules (send to BOTH in their first prompt)
